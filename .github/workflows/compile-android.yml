@@ -36,6 +36,17 @@ jobs:
         run: unzip -q LocalExport_Android_v0.2.zip
       - name: Vérifier le moteur Python hors réseau
         run: python android/test_bridge.py
+      - name: Préparer les dépendances Python
+        run: |
+          python -m pip wheel --wheel-dir android/wheelhouse telethon==1.45.0
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          p.write_text(p.read_text().replace("pip { install 'telethon==1.45.0' }", """pip {
+              options '--find-links', "${rootProject.projectDir}/wheelhouse"
+              install 'telethon==1.45.0'
+          }"""))
+          PY
       - name: Compiler l’APK de test
         working-directory: android
         run: gradle --no-daemon :app:assembleDebug
