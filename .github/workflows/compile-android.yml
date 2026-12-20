@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - LocalExport_Android_v0.2.zip
+      - LocalExport_Android_v0.3.zip
       - .github/workflows/compile-android.yml
 
 permissions:
@@ -33,9 +33,14 @@ jobs:
       - name: Préparer Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Extraire le projet
-        run: unzip -q LocalExport_Android_v0.2.zip
+        run: unzip -q LocalExport_Android_v0.3.zip
       - name: Vérifier le moteur Python hors réseau
         run: python android/test_bridge.py
+      - name: Tester le tri et la recherche
+        run: |
+          mkdir -p android/test-classes
+          javac -encoding UTF-8 -d android/test-classes android/app/src/main/java/fr/localexport/app/ConversationIndex.java android/tests/ConversationIndexTest.java
+          java -cp android/test-classes fr.localexport.app.ConversationIndexTest
       - name: Préparer les dépendances Python
         run: |
           python -m pip wheel --wheel-dir android/wheelhouse telethon==1.45.0
@@ -53,7 +58,7 @@ jobs:
       - name: Récupérer l’APK
         uses: actions/upload-artifact@v4
         with:
-          name: LocalExport-APK-test
+          name: LocalExport-v0.3-APK-test
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7

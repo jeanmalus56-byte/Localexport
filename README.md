@@ -1,4 +1,4 @@
-# Local Export — prototype Android 0.2
+# Local Export — prototype Android 0.3
 
 Projet source, pas un APK compilé. Aucun serveur intermédiaire, compte local
 authentifié avec Telethon et session en mémoire. L'export est effectué dans
@@ -6,6 +6,9 @@ le stockage privé Android et la copie finale peut être enregistrée via le
 sélecteur de fichiers système. Les identifiants API personnels sont demandés
 dans le prototype de test ; une version publique devrait disposer de son
 propre identifiant d'application conformément aux règles Telegram.
+
+## Nouveautés 0.3
+Recherche instantanée des conversations par nom, sans tenir compte des majuscules ni des accents. Liste triée A à Z, compteur de résultats et sélection explicite avant export.
 
 ## Compilation
 Android Studio / JDK 17, SDK 35, Gradle 8.9 et Python 3.11 sur la machine de
